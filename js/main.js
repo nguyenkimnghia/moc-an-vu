@@ -5,6 +5,12 @@
   document.body.classList.add('loading');
   $('#year').textContent = new Date().getFullYear();
 
+  // Chưa dán URL Apps Script thì ẩn form tư vấn để khách không gặp form không gửi được
+  if (!(window.MAV_CONFIG || {}).scriptUrl) {
+    $('#tu-van')?.remove();
+    $('.nav__links a[href="#tu-van"]')?.remove();
+  }
+
   // Ảnh thiếu thì hiện nền gỗ thay thế
   $$('img').forEach(img => {
     const fail = () => { img.classList.add('is-missing'); img.parentElement.classList.add('img-fallback'); };
@@ -157,7 +163,6 @@
       const bad = [mark('name', !d.name.trim()), mark('phone', !phoneOk(d.phone))];
       if (bad.some(Boolean)) { form.querySelector('.invalid input').focus(); return; }
       if (d.website) return; // bot điền ô bẫy
-      if (!scriptUrl) { say('Form chưa được kết nối. ' + fallback, 'err'); return; }
 
       btn.disabled = true; btn.classList.add('is-loading'); say('Đang gửi…');
       try {
