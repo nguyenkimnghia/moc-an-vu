@@ -109,8 +109,13 @@
 
   // Menu mobile
   const burger = $('#burger'), menu = $('#navLinks');
-  burger.onclick = () => { burger.classList.toggle('open'); menu.classList.toggle('open'); };
-  links.forEach(a => a.addEventListener('click', () => { burger.classList.remove('open'); menu.classList.remove('open'); }));
+  const setMenu = open => {
+    burger.classList.toggle('open', open); menu.classList.toggle('open', open);
+    nav.classList.toggle('menu-open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.onclick = () => setMenu(!menu.classList.contains('open'));
+  links.forEach(a => a.addEventListener('click', () => setMenu(false)));
 
   // Lọc sản phẩm
   $$('#filters button').forEach(btn => btn.addEventListener('click', () => {
