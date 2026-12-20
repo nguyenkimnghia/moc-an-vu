@@ -5,6 +5,12 @@
   document.body.classList.add('loading');
   $('#year').textContent = new Date().getFullYear();
 
+  // Chưa dán URL Apps Script thì ẩn form tư vấn để khách không gặp form không gửi được
+  if (!(window.MAV_CONFIG || {}).scriptUrl) {
+    $('#tu-van')?.remove();
+    $('.nav__links a[href="#tu-van"]')?.remove();
+  }
+
   // Ảnh thiếu thì hiện nền gỗ thay thế
   $$('img').forEach(img => {
     const fail = () => { img.classList.add('is-missing'); img.parentElement.classList.add('img-fallback'); };
@@ -132,6 +138,46 @@
         el.style.transform = `perspective(800px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg) translateY(-6px)`;
       });
       el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+    });
+  }
+
+  // Form tư vấn: gửi về Google Apps Script (ghi Google Sheet + email cho xưởng)
+  const form = $('#consultForm');
+  if (form) {
+    const status = $('#consultStatus'), btn = $('.consult__submit', form);
+    const scriptUrl = (window.MAV_CONFIG || {}).scriptUrl || '';
+    const fallback = 'Bạn có thể gọi <a href="tel:0886263336">088 626 3336</a> hoặc nhắn <a href="https://zalo.me/0886263336" target="_blank" rel="noopener">Zalo</a>.';
+    const say = (html, cls) => { status.className = 'consult__status ' + (cls || ''); status.innerHTML = html; };
+    const phoneOk = v => /^(\+?84|0)\d{9,10}$/.test(v.replace(/[\s.\-()]/g, ''));
+    const mark = (name, bad) => {
+      const f = form.elements[name].closest('.field');
+      f.classList.remove('invalid');
+      if (bad) { void f.offsetWidth; f.classList.add('invalid'); }
+      return bad;
+    };
+    ['name', 'phone'].forEach(n => form.elements[n].addEventListener('input', () => form.elements[n].closest('.field').classList.remove('invalid')));
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const bad = [mark('name', !d.name.trim()), mark('phone', !phoneOk(d.phone))];
+      if (bad.some(Boolean)) { form.querySelector('.invalid input').focus(); return; }
+      if (d.website) return; // bot điền ô bẫy
+
+      btn.disabled = true; btn.classList.add('is-loading'); say('Đang gửi…');
+      try {
+        const body = new URLSearchParams({ action: 'lead', name: d.name.trim(), phone: d.phone.trim(), product: d.product, message: d.message.trim(), page: location.href });
+        const res = await fetch(scriptUrl, { method: 'POST', body });
+        const out = await res.json();
+        if (!out.ok) throw new Error(out.error || 'fail');
+        form.classList.add('sent');
+        say('Cảm ơn ' + d.name.trim().split(' ').pop().replace(/[<>&]/g, '') + '! Xưởng đã nhận thông tin và sẽ gọi lại cho bạn sớm.', 'ok');
+        setTimeout(() => { form.reset(); form.classList.remove('sent'); }, 6000);
+      } catch (err) {
+        say('Gửi chưa thành công. ' + fallback, 'err');
+      } finally {
+        btn.disabled = false; btn.classList.remove('is-loading');
+      }
     });
   }
 
