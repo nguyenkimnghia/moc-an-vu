@@ -19,7 +19,7 @@
 html { scroll-behavior: smooth; }
 body { font-family: var(--sans); color: var(--text); background: var(--cream); line-height: 1.7; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
 body.loading { overflow: hidden; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 em { font-style: italic; color: var(--gold); }
 .container { width: min(1200px, 92%); margin: 0 auto; }
@@ -67,6 +67,8 @@ img.is-missing { opacity: 0; }
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 4%; color: var(--cream); transition: background .4s, padding .4s, box-shadow .4s, transform .5s var(--ease); }
 .nav.scrolled { background: rgba(20,13,8,.82); backdrop-filter: blur(14px); padding: 12px 4%; box-shadow: 0 10px 30px -20px #000; }
 .nav.hide { transform: translateY(-100%); }
+/* backdrop-filter/transform trên .nav làm menu mobile (position: fixed) bị kẹt trong chiều cao thanh nav */
+.nav.menu-open { backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; }
 .nav__brand { display: flex; align-items: center; gap: 12px; color: var(--gold); font-family: var(--serif); font-weight: 700; font-size: 1.35rem; letter-spacing: .22em; }
 .nav__brand .roof { width: 44px; }
 .nav__links { display: flex; gap: 34px; }
