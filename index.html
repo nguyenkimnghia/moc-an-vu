@@ -38,6 +38,7 @@
       <a href="#san-pham">Sản phẩm</a>
       <a href="#quy-trinh">Quy trình</a>
       <a href="#thu-vien">Thư viện</a>
+      <a href="#tu-van">Tư vấn</a>
       <a href="#lien-he">Liên hệ</a>
     </nav>
     <a href="tel:0886263336" class="btn btn--gold nav__cta">
@@ -205,6 +206,54 @@
       </div>
     </section>
 
+    <!-- FORM TƯ VẤN -->
+    <section class="consult section" id="tu-van">
+      <div class="container consult__grid">
+        <div class="consult__text">
+          <p class="eyebrow reveal">Đăng ký tư vấn</p>
+          <h2 class="title reveal">Để lại thông tin, <em>xưởng gọi lại</em> cho bạn</h2>
+          <p class="reveal">Không cần đăng nhập hay tạo tài khoản. Bạn chỉ cần để lại tên và số điện thoại, xưởng sẽ liên hệ tư vấn mẫu, loại gỗ và báo giá tận xưởng.</p>
+          <ul class="consult__points">
+            <li class="reveal">Tư vấn miễn phí, không ràng buộc</li>
+            <li class="reveal">Báo giá theo kích thước và loại gỗ bạn chọn</li>
+            <li class="reveal">Gửi ảnh, video gỗ thực tế qua Zalo</li>
+          </ul>
+        </div>
+        <form class="consult__form reveal" id="consultForm" novalidate>
+          <div class="field">
+            <input type="text" id="cf-name" name="name" placeholder=" " maxlength="80" autocomplete="name" required />
+            <label for="cf-name">Họ và tên *</label>
+            <small class="field__err">Vui lòng nhập họ tên</small>
+          </div>
+          <div class="field">
+            <input type="tel" id="cf-phone" name="phone" placeholder=" " maxlength="20" autocomplete="tel" inputmode="tel" required />
+            <label for="cf-phone">Số điện thoại *</label>
+            <small class="field__err">Số điện thoại chưa đúng (VD: 0886263336)</small>
+          </div>
+          <div class="field">
+            <select id="cf-product" name="product">
+              <option value="">Chưa chọn</option>
+              <option>Sofa hoàng gia</option>
+              <option>Sập gỗ</option>
+              <option>Bàn ghế phòng khách</option>
+              <option>Đồ thờ, tủ, kệ</option>
+              <option>Đặt làm theo yêu cầu</option>
+              <option>Khác</option>
+            </select>
+            <label for="cf-product">Sản phẩm quan tâm</label>
+          </div>
+          <div class="field">
+            <textarea id="cf-message" name="message" rows="4" placeholder=" " maxlength="1000"></textarea>
+            <label for="cf-message">Lời nhắn (kích thước, loại gỗ…)</label>
+          </div>
+          <!-- Bẫy chống spam: người thật không thấy ô này -->
+          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="btn btn--gold consult__submit"><span>Gửi yêu cầu tư vấn</span></button>
+          <p class="consult__status" id="consultStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- LIÊN HỆ -->
     <section class="contact section" id="lien-he">
       <div class="contact__bg parallax" data-speed="0.15" style="--img:url('../images/sp-01.jpg')"></div>
@@ -264,6 +313,7 @@
   </div>
 
   <div class="progress" id="progress"></div>
+  <script src="js/config.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

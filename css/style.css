@@ -194,6 +194,41 @@ img.is-missing { opacity: 0; }
 .masonry__item::after { content: "+"; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(246,239,228,.92); color: var(--wood-800); display: grid; place-items: center; font-size: 1.8rem; transform: scale(0); transition: transform .5s var(--ease); }
 .masonry__item:hover::after { transform: scale(1); }
 
+/* ===== Consultation form ===== */
+.consult { background: var(--cream); }
+.consult__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 70px; align-items: center; }
+.consult__text > p { color: var(--muted); margin-bottom: 28px; }
+.consult__points { list-style: none; display: grid; gap: 14px; }
+.consult__points li { display: flex; gap: 14px; align-items: center; }
+.consult__points li::before { content: "✦"; color: var(--gold); font-size: .9rem; }
+.consult__form { position: relative; display: grid; gap: 18px; padding: clamp(28px, 4vw, 44px); border-radius: calc(var(--radius) + 6px); background: #fffaf2; border: 1px solid rgba(201,160,99,.35); box-shadow: 0 40px 80px -40px rgba(44,30,20,.35); }
+.consult__form::before { content: ""; position: absolute; inset: 10px; border-radius: var(--radius); border: 1px dashed rgba(201,160,99,.3); pointer-events: none; }
+.field { position: relative; }
+.field input, .field select, .field textarea { width: 100%; font: inherit; color: var(--text); background: transparent; border: 0; border-bottom: 1px solid rgba(122,74,42,.3); padding: 26px 2px 10px; outline: none; border-radius: 0; resize: vertical; -webkit-appearance: none; appearance: none;
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat; transition: border-color .4s, background-size .6s var(--ease); }
+.field input:focus, .field select:focus, .field textarea:focus { background-size: 100% 2px; }
+.field select { cursor: pointer; background: linear-gradient(var(--gold), var(--gold)) left bottom / 0 2px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a063' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center/12px no-repeat; transition: background-size .6s var(--ease); }
+.field select:focus { background-size: 100% 2px, 12px; }
+.field label { position: absolute; left: 2px; top: 26px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); font-size: .95rem; pointer-events: none; transform-origin: left; transition: transform .4s var(--ease), color .3s; }
+.field input:focus + label, .field input:not(:placeholder-shown) + label,
+.field textarea:focus + label, .field textarea:not(:placeholder-shown) + label,
+.field select + label { transform: translateY(-22px) scale(.8); color: var(--wood-500); }
+.field__err { display: block; height: 0; overflow: hidden; color: #b4432b; font-size: .78rem; transition: height .3s; }
+.field.invalid input { border-bottom-color: #b4432b; }
+.field.invalid .field__err { height: 1.4em; margin-top: 4px; }
+.field.invalid { animation: shake .45s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.consult__submit { justify-content: center; border: 0; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.consult__submit:disabled { opacity: .7; cursor: wait; }
+.consult__submit.is-loading span::after { content: ""; display: inline-block; width: 14px; height: 14px; margin-left: 10px; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.consult__status { min-height: 1.5em; font-size: .9rem; text-align: center; color: var(--muted); }
+.consult__status.ok { color: #3d7a3a; }
+.consult__status.err { color: #b4432b; }
+.consult__status a { text-decoration: underline; }
+.consult__form.sent .field, .consult__form.sent .consult__submit { opacity: .5; pointer-events: none; transition: opacity .5s; }
+
 /* ===== Contact ===== */
 .contact { color: var(--cream); background: var(--wood-900); overflow: hidden; }
 .contact__bg { position: absolute; inset: -15% 0; background: var(--img) center/cover no-repeat; opacity: .16; }
@@ -259,6 +294,7 @@ img.is-missing { opacity: 0; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .why__grid { grid-template-columns: repeat(2, 1fr); }
   .contact__inner { grid-template-columns: 1fr; }
+  .consult__grid { grid-template-columns: 1fr; gap: 44px; }
 }
 @media (max-width: 860px) {
   .nav__links { position: fixed; inset: 0; background: var(--wood-900); flex-direction: column; align-items: center; justify-content: center; gap: 28px; font-family: var(--serif); clip-path: circle(0 at calc(100% - 40px) 40px); transition: clip-path .8s var(--ease); }
